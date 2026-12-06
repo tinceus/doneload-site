@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install Doneload</title>
+<meta name="description" content="Seven steps to open Doneload the first time on macOS 15 and later. 14-day trial, then $19 once.">
+<meta property="og:title" content="How to install Doneload">
+<meta property="og:description" content="Seven steps to open Doneload the first time on macOS 15 and later.">
+<link rel="canonical" href="https://tinceus.github.io/doneload-site/install.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tinceus.github.io/doneload-site/install.html">
+<meta property="og:image" content="https://tinceus.github.io/doneload-site/install/06-open-anyway.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEF7F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050D09" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens, base, glass, nav, buttons and footer are copied from index.html so both pages read as one site. */
+:root {
+  --bg: #EEF7F1; --ink: #0B1F14; --muted: #4A5D52; --faint: #5F7468;
+  --accent: #1FB866; --accent-2: #3FD07A; --accent-deep: #127A43; --on-accent: #ffffff;
+  --glass: rgba(255,255,255,0.55); --glass-strong: rgba(255,255,255,0.74);
+  --glass-edge: rgba(255,255,255,0.85); --glass-line: rgba(11,31,20,0.08);
+  --surface: #FBFEFC; --surface-line: rgba(11,31,20,0.07); --tint: rgba(31,184,102,0.09);
+  --shadow: 0 1px 1px rgba(16,60,35,.04), 0 12px 32px -8px rgba(16,60,35,.16), 0 40px 80px -24px rgba(16,60,35,.18);
+  --shadow-soft: 0 1px 2px rgba(16,60,35,.05), 0 10px 30px -14px rgba(16,60,35,.18);
+  --a1: #7BE3A6; --a2: #5FD3C6;
+  --display: "Bricolage Grotesque", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --body: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #050D09; --ink: #EAF6EE; --muted: #A2B8AB; --faint: #8AA094;
+    --accent: #3FD07A; --accent-2: #6BE59A; --accent-deep: #1E9E55; --on-accent: #04140B;
+    --glass: rgba(255,255,255,0.07); --glass-strong: rgba(255,255,255,0.12);
+    --glass-edge: rgba(255,255,255,0.22); --glass-line: rgba(255,255,255,0.10);
+    --surface: #0C1712; --surface-line: rgba(255,255,255,0.08); --tint: rgba(63,208,122,0.10);
+    --shadow: 0 1px 1px rgba(0,0,0,.3), 0 18px 40px -12px rgba(0,0,0,.55), 0 50px 100px -30px rgba(0,0,0,.6);
+    --shadow-soft: 0 1px 2px rgba(0,0,0,.4), 0 14px 34px -16px rgba(0,0,0,.7);
+    --a1: #138A48; --a2: #0D6E63;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body);
+       -webkit-font-smoothing: antialiased; overflow-x: hidden; text-rendering: optimizeLegibility; }
+a { color: var(--accent-deep); }
+@media (prefers-color-scheme: dark) { a { color: var(--accent-2); } }
+img { max-width: 100%; display: block; }
+main { position: relative; z-index: 1; }
+.wrap { width: min(820px, 100% - 32px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+.aurora { position: fixed; inset: -20vmax; z-index: 0; pointer-events: none; filter: blur(80px) saturate(130%); opacity: .6; }
+.aurora i { position: absolute; border-radius: 50%; }
+.aurora .a1 { width: 54vmax; height: 54vmax; left: 6%; top: 0; background: radial-gradient(circle at 30% 30%, var(--a1), transparent 62%); }
+.aurora .a2 { width: 48vmax; height: 48vmax; right: 2%; top: 22%; background: radial-gradient(circle at 60% 40%, var(--a2), transparent 60%); }
+.glass { position: relative; isolation: isolate; background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-edge), inset 0 -1px 0 rgba(255,255,255,.08); }
+.surface { background: var(--surface); border: 1px solid var(--surface-line); box-shadow: var(--shadow-soft); }
+@media (prefers-reduced-transparency: reduce) {
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
+  .aurora { opacity: .3; }
+}
+
+/* Nav */
+.nav-shell { position: fixed; top: 14px; left: 0; right: 0; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
+.nav { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 14px; border-radius: 999px; }
+.nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 18px/1 var(--display); letter-spacing: -.01em; margin-right: 10px; min-height: 44px; }
+.nav .brand img { width: 30px; height: 30px; border-radius: 8px; }
+
+/* Buttons */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+       min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 16px/1 var(--body); text-decoration: none; letter-spacing: -.005em;
+       transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s; white-space: nowrap; }
+.btn:active { transform: scale(.97); }
+.btn-primary { color: var(--on-accent); background: linear-gradient(180deg, var(--accent-2), var(--accent-deep));
+               box-shadow: 0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 0 rgba(0,0,0,.12) inset, 0 10px 26px -8px rgba(31,184,102,.65); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 -2px 0 rgba(0,0,0,.12) inset, 0 14px 30px -10px rgba(31,184,102,.8); }
+.btn-glass { color: var(--ink); background: var(--tint); border: 1px solid var(--surface-line); }
+.btn-glass:hover { transform: translateY(-1px); background: var(--glass-strong); }
+.btn-sm { min-height: 44px; padding: 0 16px; font-size: 14px; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Page */
+.head { padding: 140px 0 10px; }
+.kicker { font: 600 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 16px; }
+@media (prefers-color-scheme: dark) { .kicker { color: var(--accent-2); } }
+h1 { font: 760 clamp(38px, 5.4vw, 64px)/1 var(--display); letter-spacing: -.04em; margin: 0 0 20px; font-variation-settings: "opsz" 96; text-wrap: balance; }
+.lede { font-size: clamp(18px, 1.5vw, 20px); color: var(--muted); margin: 0 0 22px; max-width: 46ch; text-wrap: pretty; }
+.why { margin: 0; padding: 16px 18px; border-radius: 16px; background: var(--tint); font-size: 16px; max-width: 60ch; }
+h2 { font: 700 clamp(26px, 3vw, 34px)/1.1 var(--display); letter-spacing: -.03em; margin: 0 0 8px; }
+.steps-head { margin: 64px 0 22px; }
+.steps-head p { margin: 0; color: var(--muted); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+.step { counter-increment: step; border-radius: var(--radius); padding: 24px 24px 26px 76px; position: relative; }
+.step::before { content: counter(step); position: absolute; left: 24px; top: 22px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 15px/1 var(--mono); color: var(--on-accent);
+  background: linear-gradient(180deg, var(--accent-2), var(--accent-deep)); }
+.step p { margin: 4px 0 0; }
+.step p + p { margin-top: 10px; color: var(--muted); }
+.step img { margin-top: 18px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--surface-line); }
+.step img.narrow { max-width: 560px; }
+.notes { margin-top: 64px; }
+.notes ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.notes li { border-radius: 18px; padding: 18px 22px; }
+.notes li b { display: block; margin-bottom: 4px; }
+.notes li span { color: var(--muted); }
+.cta { margin-top: 64px; border-radius: 30px; padding: 36px clamp(22px, 5vw, 44px); text-align: center; border: 1.5px solid rgba(31,184,102,.35); }
+.cta p { color: var(--muted); margin: 0 0 22px; font-size: 18px; }
+.cta .buttons { justify-content: center; }
+footer { margin: 100px auto 0; padding: 26px 0 44px; border-top: 1px solid var(--surface-line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; color: var(--muted); font-size: 15px; }
+footer .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 16px/1 var(--display); margin-right: auto; }
+footer .brand img { width: 24px; height: 24px; border-radius: 6px; }
+footer a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 480px) {
+  .nav .brand span { display: none; }
+  .step { padding: 22px 18px 22px 18px; }
+  .step::before { position: static; margin-bottom: 12px; }
+  .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+<div class="nav-shell">
+  <nav class="nav glass" aria-label="Main">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30"><span>Doneload</span></a>
+    <a class="btn btn-primary btn-sm buy" href="./#pricing">Buy Doneload, $19</a>
+  </nav>
+</div>
+
+<main id="top">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Install guide</p>
+      <h1>How to open Doneload the first time</h1>
+      <p class="lede">macOS stops Doneload the first time you open it. You only get past that once. After that, Doneload opens like any other app.</p>
+      <p class="why">I’m using the first sales to pay for the Apple Developer Program, so version 1 ships before Apple notarization. Notarization is Apple’s check that removes this warning.</p>
+    </header>
+
+    <section aria-labelledby="steps-title">
+      <div class="steps-head">
+        <h2 id="steps-title">Seven steps for macOS 15 and later</h2>
+        <p>On macOS 14 you can also right-click Doneload and choose Open.</p>
+      </div>
+      <ol class="steps">
+        <li class="step surface">
+          <p>On the <a href="./">Doneload site</a>, click <b>Download the 14-day trial</b>.</p>
+          <img class="narrow" src="install/01-download.png" width="1080" height="250" loading="lazy" alt="The Download the 14-day trial button on the Doneload site">
+        </li>
+        <li class="step surface">
+          <p>Open your Downloads folder and double-click <b>Doneload.dmg</b>.</p>
+          <img class="narrow" src="install/02-open-disk-image.png" width="870" height="250" loading="lazy" alt="A Finder window of the Downloads folder showing Doneload.dmg">
+        </li>
+        <li class="step surface">
+          <p>A window called <b>Install Doneload</b> opens. Drag Doneload onto <b>Applications</b>.</p>
+          <p>If your Mac asks to approve the copy, approve it.</p>
+          <img class="narrow" src="install/03-copy-to-applications.png" width="1600" height="1000" loading="lazy" alt="The Install Doneload window with the Doneload icon on the left and the Applications folder on the right">
+        </li>
+        <li class="step surface">
+          <p>Open your <b>Applications</b> folder and double-click <b>Doneload</b>.</p>
+          <p>If macOS says it could not verify Doneload, click <b>Done</b>, not Move to Trash. If Doneload opens, you’re finished.</p>
+        </li>
+        <li class="step surface">
+          <p>Open the Apple menu, choose <b>System Settings</b>, then click <b>Privacy &amp; Security</b>. Scroll down to <b>Security</b>.</p>
+          <img class="narrow" src="install/05-privacy-security.png" width="960" height="156" loading="lazy" alt="System Settings with Privacy and Security selected and the Security section on the right">
+        </li>
+        <li class="step surface">
+          <p>Next to “Doneload” was blocked to protect your Mac, click <b>Open Anyway</b>.</p>
+          <p>This button shows for about an hour after step 4. If you don’t see it, do step 4 again.</p>
+          <img class="narrow" src="install/06-open-anyway.png" width="960" height="335" loading="lazy" alt="The Security section showing Doneload was blocked to protect your Mac, with an Open Anyway button">
+        </li>
+        <li class="step surface">
+          <p>macOS asks one more time. Click <b>Open</b> or <b>Open Anyway</b>, whichever you see.</p>
+          <p>If it asks for your Mac login password, type it and click <b>OK</b>. From now on, this copy of Doneload opens normally.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Before you update</h2>
+      <ul>
+        <li class="surface"><b>Save your vault code first.</b><span>In Doneload, go to Licenses, then More, then Show Vault Code. Keep the code in your password manager. A new version may ask for it.</span></li>
+        <li class="surface"><b>Updates download in your browser.</b><span>When a new version is out, go to Settings, then About, and click Update Now. Doneload can’t replace itself yet, so your browser opens the download instead. Quit Doneload, drag the new copy into Applications to replace the old one, then open it. A new version needs steps 4 to 7 once.</span></li>
+      </ul>
+    </section>
+
+    <section class="cta surface" aria-labelledby="cta-title">
+      <h2 id="cta-title">Try Doneload for 14 days</h2>
+      <p>Then $19, once. All your Macs, up to 3 at a time.</p>
+      <div class="buttons">
+        <a class="btn btn-glass" href="https://github.com/tinceus/doneload-site/releases/latest/download/Doneload.dmg">Download the 14-day trial</a>
+        <a class="btn btn-primary buy" href="https://buy.polar.sh/polar_cl_SFCCzxx2LRRyABRaJkwX1QV5yrRITI7Lnb3xm1m6Y5K">Buy Doneload, $19</a>
+      </div>
+    </section>
+
+    <footer>
+      <span class="brand"><img src="icon.png" alt="" width="24" height="24">Doneload</span>
+      <span>Made by one person in Manila.</span>
+      <a href="security.html">Security and privacy</a>
+      <a href="eula.html">License terms</a>
+      <a href="https://github.com/tinceus/doneload-site/issues">Report a problem</a>
+    </footer>
+  </div>
+</main>
+<script>
+  // Same as index.html: the visitor's source (?src=...) rides along to checkout as utm_source.
+  const src = new URLSearchParams(location.search).get("src");
+  document.querySelectorAll('a.buy[href*="buy.polar.sh"]').forEach(a => {
+    const u = new URL(a.href);
+    if (src && /^[a-z0-9_-]{1,40}$/i.test(src)) u.searchParams.set("utm_source", src);
+    a.href = u.toString();
+  });
+</script>
+</body>
+</html>
